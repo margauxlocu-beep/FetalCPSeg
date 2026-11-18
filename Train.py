@@ -304,15 +304,15 @@ if __name__ == '__main__':
             self.batch_size = 1
 
             #self.num_iteration = 4000
-            self.num_iteration = 100
-            self.val_fre = 20
+            self.num_iteration = 400
+            self.val_fre = 100
             #self.pre_fre = 20
-            self.pre_fre = 10
+            self.pre_fre = 50
 
             self.patch_size = (64, 64, 16)
 
             self.data_path = 'Data/'
-            self.output_path = 'output_100/'
+            self.output_path = 'output_2/'
 
     parser = Parser()
     main(parser)

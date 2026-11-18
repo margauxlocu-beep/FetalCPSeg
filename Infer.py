@@ -20,16 +20,13 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 output_path = os.path.join('output/')
 
 #test_list = [{"image_path": path} for path in sorted(glob("Data_test/case*/image.nii"))]
-test_list = [
-    {"image_path": "Data/case13/image.nii"}
-]
+test_list = [{"image_path": p} for p in sorted(glob("Data_test/case*/image.nii"))]
 
 # Chargement du réseau
 net = MixAttNet().to(device)
 net.load_state_dict(
     torch.load(
-        #output_path + '/ckpt/best_val.pth.gz',
-        output_path + 'ckpt/test_run.pth',
+        output_path + 'ckpt/best_val.pth.gz',
         map_location=device,
         weights_only=True
     )
