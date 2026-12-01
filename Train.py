@@ -282,7 +282,7 @@ def main(args):
                 best_metric = val_dice
             open(os.path.join(args.output_path, "train_record.txt"), 'a+').write("{:.3f} | {:.3f}\n".format(train_loss, val_dice))
             print("Val in Iter[{}] Dice: {:.3f}".format(iteration, val_dice))
-        if iteration % 100 == 0:
+        if iteration % 1000 == 0:
             torch.save(net.state_dict(), os.path.join(ckpt_path, "train_{}.pth.gz".format(iteration)))
 
         #torch.save(
@@ -304,15 +304,15 @@ if __name__ == '__main__':
             self.batch_size = 1
 
             #self.num_iteration = 4000
-            self.num_iteration = 400
-            self.val_fre = 100
+            self.num_iteration = 4000
+            self.val_fre = 500
             #self.pre_fre = 20
-            self.pre_fre = 50
+            self.pre_fre = 100
 
             self.patch_size = (64, 64, 16)
 
             self.data_path = 'Data/'
-            self.output_path = 'output_2/'
+            self.output_path = 'output_exp1_long/'
 
     parser = Parser()
     main(parser)

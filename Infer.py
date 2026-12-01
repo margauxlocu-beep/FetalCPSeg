@@ -17,7 +17,7 @@ from glob import glob
 # Utilisation du GPU si disponible, sinon du CPU
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-output_path = os.path.join('output/')
+output_path = os.path.join('output_exp1_long/')
 
 #test_list = [{"image_path": path} for path in sorted(glob("Data_test/case*/image.nii"))]
 test_list = [{"image_path": p} for p in sorted(glob("Data_test/case*/image.nii"))]
@@ -189,7 +189,7 @@ for idx, data_dict in enumerate(test_list):
     predict_nii.set_data_dtype(np.uint8)
 
     # Sauvegarde des fichiers
-    case_path = os.path.join(save_path, str(idx))
+    case_path = os.path.join(save_path, os.path.basename(os.path.dirname(image_path)))
     check_dir(case_path)
 
     nib.save(
