@@ -312,7 +312,7 @@ if __name__ == '__main__':
             self.patch_size = (64, 64, 16)
 
             self.data_path = 'Data/'
-            self.output_path = 'output_exp2_instnorm/'
+            self.output_path = 'output_exp3_aug/'
 
     parser = Parser()
     main(parser)
