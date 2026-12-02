@@ -1,0 +1,3 @@
+output_*/
+log_*.txt
+__pycache__/
