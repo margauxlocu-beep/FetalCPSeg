@@ -17,7 +17,7 @@ from glob import glob
 # Utilisation du GPU si disponible, sinon du CPU
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-output_path = os.path.join('output_exp1_long/')
+output_path = os.path.join('output_exp2_instnorm/')
 
 #test_list = [{"image_path": path} for path in sorted(glob("Data_test/case*/image.nii"))]
 test_list = [{"image_path": p} for p in sorted(glob("Data_test/case*/image.nii"))]

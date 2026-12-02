@@ -1,7 +1,8 @@
 import torch
 from torch import nn
 from torch.nn import functional as F
-
+def Norm3d(c):
+    return nn.InstanceNorm3d(c, affine=True)
 #créer des blocs capables de recevoir des tenseurs contenant in_chan canal et produire un tenseur contenant out_chan canaux.
 #ici on créer juste les blocks nécessaires ensuitesau réseau !
 def convolution_block(in_chan, out_chan, ksize=3, pad=1, stride=1, bias=False):
@@ -11,7 +12,7 @@ def convolution_block(in_chan, out_chan, ksize=3, pad=1, stride=1, bias=False):
     """
     return nn.Sequential(
         nn.Conv3d(in_chan, out_chan, kernel_size=ksize, padding=pad, stride=stride, bias=bias), #extrait les canaux de caractéristiques
-        nn.BatchNorm3d(out_chan), #normalise les caractéristiques
+        Norm3d(out_chan), #normalise les caractéristiques
         nn.PReLU() #activation non linéaire
     )
 
@@ -34,12 +35,12 @@ class ResStage(nn.Module):
         self.conv1 = convolution_block(in_chan, out_chan, stride=stride)
         self.conv2 = nn.Sequential(
             nn.Conv3d(out_chan, out_chan, kernel_size=3, padding=1),
-            nn.BatchNorm3d(out_chan)
+            Norm3d(out_chan)
         ) #pas de fonction d'activation après la deuxieme convolution car sera appliquée après l'addition résiduelle.
         self.non_linear = nn.PReLU()
         self.down_sample = nn.Sequential(
             nn.Conv3d(in_chan, out_chan, kernel_size=1, stride=stride, bias=False),
-            nn.BatchNorm3d(out_chan)) #correspond aux connexions résiduelles
+            Norm3d(out_chan)) #correspond aux connexions résiduelles
 
     #calculs effectués lorsque des données traversent ce composant.
     def forward(self, x):
@@ -53,7 +54,7 @@ class ResStage(nn.Module):
 def down_stage(in_chan, out_chan):
     return nn.Sequential(
         nn.Conv3d(in_chan, out_chan, kernel_size=1, bias=False),
-        nn.BatchNorm3d(out_chan),
+        Norm3d(out_chan),
         nn.PReLU()
     )
 
@@ -68,10 +69,10 @@ class MixBlock(nn.Module):
         self.conv5 = nn.Conv3d(in_chan, out_chan // 4, 7, padding=3, bias=False)
         self.conv7 = nn.Conv3d(in_chan, out_chan // 4, 9, padding=4, bias=False)
         #normalisation de chaque branche
-        self.bn1 = nn.BatchNorm3d(out_chan // 4)
-        self.bn3 = nn.BatchNorm3d(out_chan // 4)
-        self.bn5 = nn.BatchNorm3d(out_chan // 4)
-        self.bn7 = nn.BatchNorm3d(out_chan // 4)
+        self.bn1 = Norm3d(out_chan // 4)
+        self.bn3 = Norm3d(out_chan // 4)
+        self.bn5 = Norm3d(out_chan // 4)
+        self.bn7 = Norm3d(out_chan // 4)
         #definition de la fonction d'activation
         self.nonlinear = nn.PReLU()
 
@@ -115,7 +116,7 @@ class FastMixBlock(nn.Module):
                         padding=(kernel_size[i] - 1) // 2,
                         bias=True
                     ),
-                    nn.BatchNorm3d(self.split_out_channels[i]),
+                    Norm3d(self.split_out_channels[i]),
                     nn.PReLU()
                 )
             )
@@ -138,8 +139,8 @@ class Attention(nn.Module):
         self.conv1 = nn.Conv3d(out_chan, out_chan, kernel_size=1)
         self.mix2 = FastMixBlock(out_chan, out_chan)
         self.conv2 = nn.Conv3d(out_chan, out_chan, kernel_size=1)
-        self.norm1 = nn.BatchNorm3d(out_chan)
-        self.norm2 = nn.BatchNorm3d(out_chan)
+        self.norm1 = Norm3d(out_chan)
+        self.norm2 = Norm3d(out_chan)
         self.relu = nn.PReLU()
 
     def forward(self, x):
@@ -154,7 +155,7 @@ class Attention(nn.Module):
 def out_stage(in_chan, out_chan):
     return nn.Sequential(
         nn.Conv3d(in_chan, out_chan, kernel_size=3, padding=1),
-        nn.BatchNorm3d(out_chan),
+        Norm3d(out_chan),
         nn.PReLU(),
         nn.Conv3d(out_chan, 5, kernel_size=1)
     )
