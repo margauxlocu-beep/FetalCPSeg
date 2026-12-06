@@ -17,10 +17,14 @@ from glob import glob
 # Utilisation du GPU si disponible, sinon du CPU
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-output_path = os.path.join('output_exp3_aug/')
+output_path = os.path.join('output_exp4_diceloss/')
 
 #test_list = [{"image_path": path} for path in sorted(glob("Data_test/case*/image.nii"))]
-test_list = [{"image_path": p} for p in sorted(glob("Data_test/case*/image.nii"))]
+MODE = 'val'   # 'val' : cas de validation case13 et case19 ; 'test' : les 4 cas de Data_test
+if MODE == 'val':
+    test_list = [{"image_path": f"Data/{c}/image.nii"} for c in ["case13", "case19"]]
+else:
+    test_list = [{"image_path": p} for p in sorted(glob("Data_test/case*/image.nii"))]
 
 # Chargement du réseau
 net = MixAttNet().to(device)
@@ -34,9 +38,9 @@ net.load_state_dict(
 
 patch_size = (64, 64, 16)
 #spacing = 4
-spacing = 1
+spacing = 4
 
-save_path = os.path.join(output_path, 'save_data')
+save_path = os.path.join(output_path, f'save_{MODE}_s{spacing}')
 check_dir(save_path)
 
 net.eval()
