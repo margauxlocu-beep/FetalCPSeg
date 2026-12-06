@@ -192,14 +192,14 @@ class TrainGenerator(object):
             ].astype(np.int64)
             
 
-            # Augmentation de données (entraînement uniquement)
-            if random.random() < 0.5:
-                # variation de contraste et de luminosité
-                image_patch = image_patch * random.uniform(0.9, 1.1) + random.uniform(-0.1, 0.1)
-            if random.random() < 0.3:
-                # bruit gaussien léger
-                bruit = np.random.normal(0, 0.05, image_patch.shape).astype(np.float32)
-                image_patch = image_patch + bruit
+            # # Augmentation de données (entraînement uniquement)
+            # if random.random() < 0.5:
+            #     # variation de contraste et de luminosité
+            #     image_patch = image_patch * random.uniform(0.9, 1.1) + random.uniform(-0.1, 0.1)
+            # if random.random() < 0.3:
+            #     # bruit gaussien léger
+            #     bruit = np.random.normal(0, 0.05, image_patch.shape).astype(np.float32)
+            #     image_patch = image_patch + bruit
                 
             #ajout des dimensions aux tableaux (pour réseau convolutif sous PyTorch (taille du batch, nb de cannaux, X,Y, Z) où X,Y,Z sont les dimensions spatiales)
             image_patch_list.append(image_patch[np.newaxis, np.newaxis, ...])

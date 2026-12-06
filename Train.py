@@ -38,10 +38,19 @@ def adjust_lr(optimizer, iteration, num_iteration):
 
 def loss_func(predict, label):
     """
-    here we define the loss function, which you can upload additional loss in here
+    Cross-entropy + Dice loss (moyenne sur les 4 organes, sans le fond)
     """
-    bce_loss = F.cross_entropy(predict, label)
-    return bce_loss
+    ce_loss = F.cross_entropy(predict, label)
+
+    proba = torch.softmax(predict, dim=1)                       # (B, 5, W, H, D)
+    onehot = F.one_hot(label, num_classes=5).permute(0, 4, 1, 2, 3).float()
+    dims = (0, 2, 3, 4)
+    intersection = (proba * onehot).sum(dims)
+    total = proba.sum(dims) + onehot.sum(dims)
+    dice = (2 * intersection + 1e-5) / (total + 1e-5)
+    dice_loss = 1 - dice[1:].mean()
+
+    return ce_loss + dice_loss
 
 
 def train_batch(net, optimizer, loader, patch_size, batch_size):
@@ -312,7 +321,7 @@ if __name__ == '__main__':
             self.patch_size = (64, 64, 16)
 
             self.data_path = 'Data/'
-            self.output_path = 'output_exp3_aug/'
+            self.output_path = 'output_exp4_diceloss/'
 
     parser = Parser()
     main(parser)
