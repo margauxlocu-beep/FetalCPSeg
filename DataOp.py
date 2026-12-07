@@ -49,7 +49,7 @@ def get_list(dir_path): #lit et range les fichiers
     # 75% des patients pour l'entraînement
     # 25% des patients pour la validation
     # Les patients de test sont dans Data_test/
-    train_ratio = 0.75 #
+    train_ratio = 1.0 #
     val_ratio = 1.0 # 
 
     train_num = round(len(dict_list)*train_ratio)

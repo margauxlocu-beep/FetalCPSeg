@@ -20,7 +20,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 output_path = os.path.join('output_exp4_diceloss/')
 
 #test_list = [{"image_path": path} for path in sorted(glob("Data_test/case*/image.nii"))]
-MODE = 'val'   # 'val' : cas de validation case13 et case19 ; 'test' : les 4 cas de Data_test
+MODE = 'test'   # 'val' : cas de validation case13 et case19 ; 'test' : les 4 cas de Data_test
 if MODE == 'val':
     test_list = [{"image_path": f"Data/{c}/image.nii"} for c in ["case13", "case19"]]
 else:
